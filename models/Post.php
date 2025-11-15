@@ -1,4 +1,5 @@
 <?php
+// models/Post.php
 
 class Post {
     public $title;
@@ -8,16 +9,29 @@ class Post {
     public function __construct($title, $content, $date = null) {
         $this->title = $title;
         $this->content = $content;
-        $this->date = $date ?: date('d.m.Y');
+        $this->date = $date ?? date('d.m.Y'); 
     }
 
     public static function getAll() {
         return [
-            new Post("Мій перший пост", "Це приклад першого поста в блозі."),
-            new Post("MVC у PHP", "MVC це розділення коду на Model, View і Controller."),
-            new Post("Composer", "Composer це менеджер залежностей у PHP."),
-            new Post("GitHub", "GitHub використовується для зберігання і спільної роботи над кодом."),
-            new Post("Наступні кроки", "Далі можна додати базу даних, авторизацію, коментарі.")
+            new Post("Мій перший пост", "Це **перший Markdown-пост** у блозі.", "10.11.2025"),
+            new Post("MVC у PHP", "MVC — це поділ на **Model**, **View**, **Controller**."),
+            new Post("Composer", "Composer — це _менеджер залежностей_ для РНР."),
+            new Post("GitHub", "GitHub — сервіс для зберігання та спільної роботи над кодом."),
+            new Post("Наступний крок", "Далі можна додати _базу даних_ або **CRUD**.")
         ];
+    }
+
+    public static function search($query) {
+        $all = self::getAll();
+        $filtered = [];
+        $query = strtolower($query);
+
+        foreach ($all as $post) {
+            if (stripos($post->title, $query) !== false) {
+                $filtered[] = $post;
+            }
+        }
+        return $filtered;
     }
 }
